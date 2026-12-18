@@ -927,10 +927,8 @@ class CustomRecordNaming extends \ExternalModules\AbstractExternalModule
       {
         var vQR = vQRDialog.find('p').eq(1)
         vQR.html('')
-        vQR.append($('<img>').attr('src','<?php echo addslashes( APP_PATH_WEBROOT ); ?>Surveys/' +
-                                         'survey_link_qrcode.php?pid=' +
-                                         '<?php echo intval( $_GET['pid'] ); ?>&hash=' +
-                                         elem.dataset.qr))
+        vQR.append($('<img>').attr('src','<?php echo $this->getUrl( 'survey_link_qrcode.php' ); ?>' +
+                                         '&hash=' + elem.dataset.qr))
         vQRDialog.dialog(
         {
           autoOpen:true,
@@ -956,7 +954,7 @@ class CustomRecordNaming extends \ExternalModules\AbstractExternalModule
                      '<td style="border:solid #000 1px;padding:3px">' + vBaseURL + '&amp;_dag=' +
                      '<?php echo $this->escape( $dagURL ); ?></td>' +
                      '<td style="border:solid #000 1px;padding:3px;text-align:center">' +
-                     '<a href="#" data-qr="' + vURLCode + '%26_dag%3D' +
+                     '<a href="#" data-qr="' + vURLCode + '&amp;_dag=' +
                      '<?php echo $this->escape( $dagURL ); ?>">View</a></td></tr>')
       vURLTR.find('td').eq(1).on('click',function(){vFuncSelect(this)})
       vURLTR.find('a[data-qr]').eq(0).on('click',function(e){vFuncQRClick(this);e.preventDefault()})
@@ -971,7 +969,7 @@ class CustomRecordNaming extends \ExternalModules\AbstractExternalModule
                      '<td style="border:solid #000 1px;padding:3px">' + vBaseURL + '&amp;_dag=' +
                      '<?php echo $this->escape( $dagURL ); ?></td>' +
                      '<td style="border:solid #000 1px;padding:3px;text-align:center">' +
-                     '<a href="#" data-qr="' + vURLCode + '%26_dag%3D' +
+                     '<a href="#" data-qr="' + vURLCode + '&amp;_dag=' +
                      '<?php echo $this->escape( $dagURL ); ?>">View</a></td></tr>')
       vURLTR.find('td').eq(1).on('click',function(){vFuncSelect(this)})
       vURLTR.find('a[data-qr]').eq(0).on('click',function(e){vFuncQRClick(this);e.preventDefault()})
